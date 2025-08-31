@@ -103,7 +103,11 @@ const eslintConfig = [
             'no-var': 'error',
 
             // Import Order
-            'import/no-extraneous-dependencies': ['error', { devDependencies: true }],
+            'import/no-extraneous-dependencies': [
+                'error',
+                { devDependencies: true },
+                { optionalDependencies: false, peerDependencies: false },
+            ],
             'import/no-unresolved': 'error',
             'import/order': [
                 'error',

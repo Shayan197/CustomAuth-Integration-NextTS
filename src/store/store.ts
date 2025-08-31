@@ -1,8 +1,12 @@
 import { configureStore } from '@reduxjs/toolkit';
 import counterReducer from './slices/counterSlice';
+import authReducer from './slices/authslice';
 
 const store = configureStore({
-    reducer: { counterReducer },
+    reducer: {
+        counterReducer,
+        auth: authReducer,
+    },
 });
 
 export default store;

@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from 'next/font/google';
 import React from 'react';
 import './globals.css';
 import Providers from './providers';
+import { Toaster } from 'react-hot-toast';
 
 const geistSans = Geist({
     variable: '--font-geist-sans',
@@ -27,7 +28,21 @@ const RootLayout = ({
     return (
         <html lang="en">
             <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-                <Providers>{children}</Providers>
+                <Providers>
+                    {children}
+                    <Toaster
+                        position="top-center"
+                        reverseOrder={false}
+                        toastOptions={{
+                            success: {
+                                style: { background: 'green', color: 'white' },
+                            },
+                            error: {
+                                style: { background: 'red', color: 'white' },
+                            },
+                        }}
+                    />
+                </Providers>
             </body>
         </html>
     );
